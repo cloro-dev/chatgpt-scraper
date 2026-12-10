@@ -1,14 +1,14 @@
 # ChatGPT Scraper
 
-[![ChatGPT Scraper by cloro](https://github.com/cloro-dev/chatgpt-scraper/blob/main/chatgpt-scraper-hero-image.png)](https://cloro.dev/chatgpt/?utm_source=github)
+[![ChatGPT Scraper by cloro](https://github.com/cloro-dev/chatgpt-scraper/blob/main/chatgpt-scraper-hero-image.png)](https://cloro.com/chatgpt/?utm_source=github)
 
-[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
+[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.com/)
 
-The [ChatGPT scraper](https://cloro.dev/chatgpt/?utm_source=github) by cloro gets ChatGPT responses programmatically, without the OpenAI API. It returns what ChatGPT's web interface shows a logged-out visitor, as structured JSON: answer text, cited sources and citation pills. Optional extras are Markdown, shopping cards, inline products, ads and the query fan-out terms behind the answer.
+The [ChatGPT scraper](https://cloro.com/chatgpt/?utm_source=github) by cloro gets ChatGPT responses programmatically, without the OpenAI API. It returns what ChatGPT's web interface shows a logged-out visitor, as structured JSON: answer text, cited sources and citation pills. Optional extras are Markdown, shopping cards, inline products, ads and the query fan-out terms behind the answer.
 
 ## How do you scrape ChatGPT?
 
-1. Get an API key at [cloro.dev](https://cloro.dev/?utm_source=github&utm_medium=readme).
+1. Get an API key at [cloro.com](https://cloro.com/?utm_source=github&utm_medium=readme).
 2. POST a prompt to `https://api.cloro.dev/v1/monitor/chatgpt`.
 3. Read the parsed fields from the JSON response.
 
@@ -43,13 +43,13 @@ curl -X POST https://api.cloro.dev/v1/monitor/chatgpt \
   -d '{"prompt": "best running shoes for flat feet", "country": "US", "include": {"shopping": true}}'
 ```
 
-Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt).
+Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt).
 
 ### Request parameters
 
 | Parameter | Description | Default |
 | --- | --- | --- |
-| `prompt`\* | The query or question (1-10,000 characters), or an array of up to 5 for a [multi-turn conversation](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt#multi-turn-conversations) (`result` is then an array) | – |
+| `prompt`\* | The query or question (1-10,000 characters), or an array of up to 5 for a [multi-turn conversation](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt#multi-turn-conversations) (`result` is then an array) | – |
 | `country`\* | Country code for localized results (`US`, `GB`, `DE`) | – |
 | `state` | US state code for finer localization | – |
 | `include.markdown` | Return the answer as Markdown | `false` |
@@ -81,15 +81,15 @@ Alongside `text` and `markdown`:
 1. **`sources`**: every cited URL with position, label and description.
 2. **`citationPills`**: the inline citation chips, one entry per cited source, sharing a `citationPillId` when a pill cites several.
 3. **`entities`**: the products, brands and concepts the answer names, each with a type.
-4. **`searchQueries`**: the query fan-out. ChatGPT decomposes one prompt into several searches, and these are the terms it ran, which is the clearest signal of how it read the question. It comes back empty on ChatGPT's default mobile-web interface; `legacy: true` asks for the legacy interface that returns it, on a best-effort basis ([why](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt)).
-5. **`shoppingCards`**: product carousels, each grouping `products[]` with their price and merchant offers ([schema](https://cloro.dev/docs/api-reference/endpoint/chatgpt/shopping-cards)).
+4. **`searchQueries`**: the query fan-out. ChatGPT decomposes one prompt into several searches, and these are the terms it ran, which is the clearest signal of how it read the question. It comes back empty on ChatGPT's default mobile-web interface; `legacy: true` asks for the legacy interface that returns it, on a best-effort basis ([why](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt)).
+5. **`shoppingCards`**: product carousels, each grouping `products[]` with their price and merchant offers ([schema](https://cloro.com/docs/api-reference/endpoint/chatgpt/shopping-cards)).
 6. **`inlineProducts`**: products embedded in the answer text, separate from the carousels.
-7. **`ads`**: sponsored blocks, parsed. ChatGPT currently shows them only in answers to a follow-up prompt, and far more often on the legacy interface: send `prompt` as an array with `legacy: true` ([details](https://cloro.dev/docs/api-reference/endpoint/chatgpt/ads)).
+7. **`ads`**: sponsored blocks, parsed. ChatGPT currently shows them only in answers to a follow-up prompt, and far more often on the legacy interface: send `prompt` as an array with `legacy: true` ([details](https://cloro.com/docs/api-reference/endpoint/chatgpt/ads)).
 8. **`map`**: business and location entries with rating, reviews and address.
 9. **`rawResponse`**: the unparsed upstream payload, when you want to parse it yourself.
-10. **`followUpForm`**: the form ChatGPT shows to refine the prompt: its questions, their options and the follow-up prompt it would send ([schema](https://cloro.dev/docs/api-reference/endpoint/chatgpt/follow-up-form)). `null` when the answer has no form.
+10. **`followUpForm`**: the form ChatGPT shows to refine the prompt: its questions, their options and the follow-up prompt it would send ([schema](https://cloro.com/docs/api-reference/endpoint/chatgpt/follow-up-form)). `null` when the answer has no form.
 
-Full field-level schemas are in the [endpoint reference](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt).
+Full field-level schemas are in the [endpoint reference](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt).
 
 ## Use cases
 
@@ -116,11 +116,11 @@ Fix the prompt list, the countries and the schedule, then submit each run to the
 [{"taskType": "CHATGPT", "idempotencyKey": "p01-US-run1", "payload": {"prompt": "best crm for startups", "country": "US", "include": {"searchQueries": true}}}]
 ```
 
-Store the raw JSON of each answer with the task's `createdAt`, its `country` and `result.model`, which is `null` when OpenAI serves its mobile-web format. Sample each prompt several times, because ChatGPT picks the model per request and its fan-out queries vary between runs of the same prompt. Save results as they arrive: finished tasks are deleted about 24 hours after you create them ([async requests](https://cloro.dev/docs/guides/making-requests/async)). Each answer costs 5 credits async, or 7 with `include.searchQueries` ([pricing](https://cloro.dev/docs/guides/providers#chatgpt-additional-features)).
+Store the raw JSON of each answer with the task's `createdAt`, its `country` and `result.model`, which is `null` when OpenAI serves its mobile-web format. Sample each prompt several times, because ChatGPT picks the model per request and its fan-out queries vary between runs of the same prompt. Save results as they arrive: finished tasks are deleted about 24 hours after you create them ([async requests](https://cloro.com/docs/guides/making-requests/async)). Each answer costs 5 credits async, or 7 with `include.searchQueries` ([pricing](https://cloro.com/docs/guides/providers#chatgpt-additional-features)).
 
 ### Playwright or a paid API for scraping AI chat answers?
 
-With Playwright you run the browser sessions, proxies, retries and parsing yourself. cloro runs them behind one API call: [a real browser session](https://cloro.dev/docs/guides/providers#how-does-cloro-retrieve-data-from-ai-providers) on ChatGPT's web interface through a proxy in the country you set, up to 5 attempts, and JSON back. You pay only for results. It also returns Gemini, Google AI Mode and AI Overview answers.
+With Playwright you run the browser sessions, proxies, retries and parsing yourself. cloro runs them behind one API call: [a real browser session](https://cloro.com/docs/guides/providers#how-does-cloro-retrieve-data-from-ai-providers) on ChatGPT's web interface through a proxy in the country you set, up to 5 attempts, and JSON back. You pay only for results. It also returns Gemini, Google AI Mode and AI Overview answers.
 
 ### Is scraping ChatGPT allowed?
 
@@ -136,17 +136,17 @@ OpenAI ships UI changes roughly weekly, and dynamic CSS class names change betwe
 
 ### What is the recommended timeout?
 
-At least 5 minutes (300 seconds), because cloro retries failed attempts server-side before it answers ([retries and cancellation](https://cloro.dev/docs/guides/error-handling#retries-and-cancellation)). Use the async endpoint for batches.
+At least 5 minutes (300 seconds), because cloro retries failed attempts server-side before it answers ([retries and cancellation](https://cloro.com/docs/guides/error-handling#retries-and-cancellation)). Use the async endpoint for batches.
 
 ## Learn more
 
-- **Endpoint reference:** [cloro.dev/docs](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt)
-- **Product page:** [cloro.dev/chatgpt](https://cloro.dev/chatgpt/)
+- **Endpoint reference:** [cloro.com/docs](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt)
+- **Product page:** [cloro.com/chatgpt](https://cloro.com/chatgpt/)
 
 ## Other cloro scrapers
 
-[AI Mode](https://cloro.dev/ai-mode/) · [AI Overview](https://cloro.dev/ai-overview/) · [Bing AI Mode](https://cloro.dev/bing-ai-mode/) · [Bing Search](https://cloro.dev/bing-search-api/) · [Gemini](https://cloro.dev/gemini/) · [Google Search](https://cloro.dev/google-search/) · [Google News](https://cloro.dev/google-news/) · [Meta AI](https://cloro.dev/meta-ai/)
+[AI Mode](https://cloro.com/ai-mode/) · [AI Overview](https://cloro.com/ai-overview/) · [Bing AI Mode](https://cloro.com/bing-ai-mode/) · [Bing Search](https://cloro.com/bing-search-api/) · [Gemini](https://cloro.com/gemini/) · [Google Search](https://cloro.com/google-search/) · [Google News](https://cloro.com/google-news/) · [Meta AI](https://cloro.com/meta-ai/)
 
 ## Contact us
 
-Questions or support: [ask the docs AI assistant](https://cloro.dev/docs/?assistant).
+Questions or support: [ask the docs AI assistant](https://cloro.com/docs/?assistant).

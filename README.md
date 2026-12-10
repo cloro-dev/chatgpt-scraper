@@ -81,7 +81,7 @@ Alongside `text` and `markdown`:
 1. **`sources`**: every cited URL with position, label and description.
 2. **`citationPills`**: the inline citation chips, one entry per cited source, sharing a `citationPillId` when a pill cites several.
 3. **`entities`**: the products, brands and concepts the answer names, each with a type.
-4. **`searchQueries`**: the query fan-out. ChatGPT decomposes one prompt into several searches, and these are the terms it actually ran, which is the clearest signal of how it read the question. It comes back empty on ChatGPT's default mobile-web interface; `legacy: true` asks for the legacy interface that returns it, on a best-effort basis ([why](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt)).
+4. **`searchQueries`**: the query fan-out. ChatGPT decomposes one prompt into several searches, and these are the terms it ran, which is the clearest signal of how it read the question. It comes back empty on ChatGPT's default mobile-web interface; `legacy: true` asks for the legacy interface that returns it, on a best-effort basis ([why](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt)).
 5. **`shoppingCards`**: product carousels, each grouping `products[]` with their price and merchant offers ([schema](https://cloro.dev/docs/api-reference/endpoint/chatgpt/shopping-cards)).
 6. **`inlineProducts`**: products embedded in the answer text, separate from the carousels.
 7. **`ads`**: sponsored blocks, parsed. ChatGPT currently shows them only in answers to a follow-up prompt, and far more often on the legacy interface: send `prompt` as an array with `legacy: true` ([details](https://cloro.dev/docs/api-reference/endpoint/chatgpt/ads)).
@@ -96,7 +96,7 @@ Full field-level schemas are in the [endpoint reference](https://cloro.dev/docs/
 - **Brand monitoring**: whether ChatGPT names you, and which sources it cites when it does.
 - **Competitive intelligence**: who else is named on the prompts your buyers ask.
 - **Shopping and commerce**: track how products surface in ChatGPT's shopping cards.
-- **Query fan-out research**: see the sub-queries behind an answer, which is what you can actually optimize for.
+- **Query fan-out research**: see the sub-queries behind an answer, which is what you can optimize for.
 
 ## FAQ
 

@@ -116,7 +116,7 @@ Fix the prompt list, the countries and the schedule, then submit each run to the
 [{"taskType": "CHATGPT", "idempotencyKey": "p01-US-run1", "payload": {"prompt": "best crm for startups", "country": "US", "include": {"searchQueries": true}}}]
 ```
 
-Store the raw JSON of each answer with the task's `createdAt`, its `country` and `result.model`, which is `null` when OpenAI serves its mobile-web format. Sample each prompt several times, because ChatGPT picks the model per request and its fan-out queries vary between runs of the same prompt. Save results as they arrive: finished tasks are deleted about 24 hours after you create them ([async requests](https://cloro.com/docs/guides/making-requests/async)). Each answer costs 5 credits async, or 7 with `include.searchQueries` ([pricing](https://cloro.com/docs/guides/providers#chatgpt-additional-features)).
+Store the raw JSON of each answer with the task's `createdAt`, its `country` and `result.model`, which is `null` when OpenAI serves its mobile-web format. Sample each prompt several times, because ChatGPT picks the model per request and its fan-out queries vary between runs of the same prompt. Save results as they arrive: finished tasks are deleted about 24 hours after you create them ([async requests](https://cloro.com/docs/guides/making-requests/async)). Each answer costs 5 credits, sync or async ([pricing](https://cloro.com/docs/guides/providers#chatgpt-additional-features)).
 
 ### Playwright or a paid API for scraping AI chat answers?
 

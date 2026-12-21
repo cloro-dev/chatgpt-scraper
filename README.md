@@ -88,6 +88,7 @@ Alongside `text` and `markdown`:
 8. **`map`**: business and location entries with rating, reviews and address.
 9. **`rawResponse`**: the unparsed upstream payload, when you want to parse it yourself.
 10. **`followUpForm`**: the form ChatGPT shows to refine the prompt: its questions, their options and the follow-up prompt it would send ([schema](https://cloro.com/docs/api-reference/endpoint/chatgpt/follow-up-form)). `null` when the answer has no form.
+11. **`searchedPages`**: the pages that ChatGPT read for the answer but that are not in `sources`, in the order of ChatGPT's list of pages. Each page has `position`, `url` and `label`; the `label` is the page title, or the domain when ChatGPT gives no title. The field also holds the pages that the answer links in its text without a citation, and nothing in an entry tells these apart from the pages that ChatGPT only read. On requests without `legacy`, and absent when the answer has no such pages ([details](https://cloro.com/docs/api-reference/endpoint/chatgpt/sources#searched-pages)).
 
 Full field-level schemas are in the [endpoint reference](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt).
 
